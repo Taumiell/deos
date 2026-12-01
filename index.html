@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Дэос — сенсор для наблюдения за изменениями боли во времени.">
+  <title>Дэос — от наблюдения к пониманию</title>
+  <link rel="preload" href="assets/tt-firs-neue-educational-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <nav class="nav-group nav-group--first" aria-label="Основная навигация">
+      <a href="#device">о продукте</a>
+      <a href="#how-it-works">как работает</a>
+    </nav>
+    <nav class="nav-group nav-group--second" aria-label="Дополнительная навигация">
+      <a href="#testimonials">отзывы</a>
+      <a href="#faq">частые вопросы</a>
+      <a href="#contacts">контакты</a>
+    </nav>
+    <a class="brand" href="#top" aria-label="Дэос — на главную">
+      <img src="assets/deos-wordmark.svg" alt="Дэос">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="compact-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="compact-menu" id="compact-menu" aria-label="Компактная навигация" hidden>
+      <a href="#device">о продукте</a>
+      <a href="#how-it-works">как работает</a>
+      <a href="#testimonials">отзывы</a>
+      <a href="#faq">частые вопросы</a>
+      <a href="#contacts">контакты</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" aria-hidden="true">
+        <img src="assets/hero-background.png" alt="">
+      </div>
+      <img class="hero-heatmap" src="assets/hero-heatmap.svg" alt="" aria-hidden="true">
+      <div class="hero-person" aria-hidden="true">
+        <img src="assets/hero-man.png" alt="">
+      </div>
+      <div class="hero-bottom-gradient" aria-hidden="true"></div>
+
+      <div class="reveal-window reveal-window--one" aria-hidden="true">
+        <img class="reveal-man" src="assets/hero-background.png" alt="">
+        <span class="reveal-sensor"></span>
+      </div>
+      <div class="reveal-window reveal-window--two" aria-hidden="true">
+        <img class="reveal-man" src="assets/hero-background.png" alt="">
+      </div>
+
+      <div class="hero-copy">
+        <h1 id="hero-title">От наблюдения<br>к пониманию</h1>
+        <div class="hero-aside">
+          <p>Новый способ увидеть изменения, которые сложно описать словами.</p>
+          <a class="hero-cta" href="#device">
+            <span>купить</span>
+            <img src="assets/arrow-right.svg" alt="" aria-hidden="true">
+          </a>
+        </div>
+      </div>
+
+      <button class="focus-target focus-target--one" type="button" aria-label="Показать сенсор на изображении">
+        <span class="visually-hidden">Показать изображение сенсора</span>
+      </button>
+      <button class="focus-target focus-target--two" type="button" aria-label="Показать чёткое изображение"></button>
+    </section>
+
+    <section class="story" id="how-it-works" aria-label="Проблема и решение">
+      <div class="story-stage">
+        <img class="problem-glow" src="assets/problem-heatmap.svg" alt="" aria-hidden="true">
+        <div class="problems">
+          <p class="problem problem--one">Проблема<br>описать<br>переменную боль</p>
+          <p class="problem problem--two">Сложность<br>отслеживания<br>состояния</p>
+          <p class="problem problem--three">Разные<br>диагнозы</p>
+        </div>
+        <div class="solution">
+          <img class="solution-glow" src="assets/solution-heatmap.svg" alt="" aria-hidden="true">
+          <p class="solution-label">решение</p>
+          <p class="solution-copy">Сенсор отслеживает динамику боли, собирает их&nbsp;для&nbsp;пользователя или&nbsp;медицинского специалиста</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="device-section" id="device" aria-labelledby="device-title">
+      <div class="device-stage">
+        <h2 id="device-title">Дэос — современный подход<br>к повседневной боли</h2>
+        <img class="device-render" src="assets/device-cutout.png" alt="Круглый сенсор Дэос на тонком голубом клеевом тейпе">
+        <svg class="callout-line" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M645 361 L727 279 H953.5"></path>
+        </svg>
+        <div class="device-pins" aria-label="Особенности устройства">
+          <button class="device-pin is-active" type="button" data-feature="0" aria-label="Сенсорный модуль"></button>
+          <button class="device-pin" type="button" data-feature="1" aria-label="Индикаторы заряда"></button>
+          <button class="device-pin" type="button" data-feature="2" aria-label="Разъём USB-C"></button>
+          <button class="device-pin" type="button" data-feature="3" aria-label="Клейкий тейп"></button>
+        </div>
+        <article class="feature-card" aria-live="polite">
+          <span class="feature-count">01</span>
+          <p class="feature-copy">Сенсорный модуль&nbsp;— собирает и&nbsp;обрабатывает данные, на&nbsp;которых основана работа устройства</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="page-anchors" aria-hidden="true">
+      <span id="testimonials"></span><span id="faq"></span><span id="contacts"></span>
+    </div>
+  </main>
+</body>
+</html>
