@@ -726,6 +726,20 @@ button { color: inherit; font: inherit; }
 .care-section > img { display: block; width: 100%; height: 900px; border-radius: 16px; object-fit: cover; }
 .care-section h2 { position: absolute; left: 50%; top: calc(64px + 450px); width: 684px; margin: 0; transform: translate(-50%, -50%); color: #fff; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -.055em; text-align: center; }
 
+/* Full-width promo replaces the care photo on non-phone layouts. */
+.care-section.has-promo { height: auto; padding: 64px var(--edge, 20px) 0; }
+.care-section.has-promo > img, .care-section.has-promo > h2 { display: none; }
+.care-promo[hidden], .care-promo__sound[hidden] { display: none; }
+.care-promo { position: relative; width: 100%; aspect-ratio: 1271 / 720; border-radius: 16px; overflow: hidden; background: #e8f1f3; }
+.care-promo__frame, .care-promo__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.care-promo__sound { position: absolute; right: 20px; bottom: 20px; z-index: 1; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(251,251,251,.9); color: #171717; cursor: pointer; transition: background-color .18s ease; }
+.care-promo__sound:hover { background: #fff; }
+.care-promo__sound:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+.care-promo__sound:disabled { cursor: default; opacity: .6; }
+.care-promo__sound-icon, .care-promo__sound[aria-pressed="true"] .care-promo__muted-icon { display: none; }
+.care-promo__sound[aria-pressed="true"] .care-promo__sound-icon { display: inline; }
+@media (max-width: 900px) { .care-promo__sound { right: 12px; bottom: 12px; } }
+
 /* Sensor configurations */
 .config-section { position: relative; z-index: 3; min-height: 960px; padding: 250px 20px 50px; background: #fbfbfb; color: #171717; }
 .config-section h2 { position: absolute; top: 90px; left: 50%; width: 612px; margin: 0; font-size: 64px; font-weight: 400; line-height: 1; letter-spacing: -.055em; }

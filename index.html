@@ -47,6 +47,7 @@
   <script src="app.js" defer data-deos-critical></script>
   <script src="popup.js" defer></script>
   <script src="responsive.js" defer data-deos-critical></script>
+  <script src="care-promo.js" defer></script>
 </head>
 <body>
   <div class="deos-preloader" data-status="loading">
@@ -339,9 +340,19 @@
       </div>
     </section>
 
-    <section class="care-section" aria-labelledby="care-title">
+    <section class="care-section" id="promo" aria-labelledby="care-title">
       <img src="assets/care-background.png" alt="Мама и ребёнок смотрят данные в телефоне" loading="lazy" fetchpriority="low">
       <h2 id="care-title">Первый шаг к заботе<br> о себе и близких</h2>
+      <div class="care-promo" hidden>
+        <div class="care-promo__frame"></div>
+        <button class="care-promo__sound" type="button" aria-label="Включить звук" aria-pressed="false" title="Включить звук" hidden disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z"/>
+            <path class="care-promo__muted-icon" d="m17 10 5 5m0-5-5 5"/>
+            <path class="care-promo__sound-icon" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+          </svg>
+        </button>
+      </div>
     </section>
 
     <section class="config-section" id="configurations" aria-labelledby="config-title">
