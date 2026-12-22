@@ -29,7 +29,7 @@
         if (node.hasAttribute("data-deos-critical")) states.set(node, event.type === "load");
         if (node.hasAttribute("data-deos-loader-part") && event.type === "error") expire();
       };
-      const watchdog = setTimeout(expire, 10000);
+      const watchdog = setTimeout(expire, 12000);
       window.deosPreloaderBoot = { states, release };
       document.addEventListener("load", record, true);
       document.addEventListener("error", record, true);
@@ -42,8 +42,8 @@
   <link rel="stylesheet" href="popup.css" data-deos-critical>
   <link rel="stylesheet" href="responsive.css" data-deos-critical>
   <link rel="stylesheet" href="app-walkthrough.css" data-deos-critical>
-  <script src="sensor-3d.js" defer></script>
-  <script src="story-lava.js" defer></script>
+  <script src="sensor-3d.js" defer data-deos-critical></script>
+  <script src="story-lava.js" defer data-deos-critical></script>
   <script src="app.js" defer data-deos-critical></script>
   <script src="popup.js" defer></script>
   <script src="responsive.js" defer data-deos-critical></script>
@@ -51,9 +51,9 @@
 <body>
   <div class="deos-preloader" data-status="loading">
     <div class="deos-preloader__mark" aria-hidden="true">
-      <img src="assets/preloader-mark.svg" width="104" height="121" alt="" fetchpriority="high">
+      <img src="assets/preloader-mark.svg" width="104" height="121" alt="">
     </div>
-    <div class="deos-preloader__progress" role="progressbar" aria-label="Загрузка первого экрана" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="deos-preloader__progress" role="progressbar" aria-label="Загрузка первых блоков" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span aria-hidden="true">0%</span>
     </div>
   </div>
@@ -84,7 +84,7 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-heatmap" aria-hidden="true"><source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-gradient.svg"><img src="assets/hero-2026-gradient.svg" alt="" fetchpriority="high"></picture>
+      <picture class="hero-heatmap" aria-hidden="true"><source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-gradient.svg"><img src="assets/hero-2026-gradient.svg" alt=""></picture>
       <div class="hero-grain" aria-hidden="true"></div>
       <picture class="hero-person" aria-hidden="true">
         <source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-model.png">
@@ -93,10 +93,10 @@
       <div class="hero-bottom-gradient" aria-hidden="true"></div>
 
       <div class="reveal-window reveal-window--one" aria-hidden="true">
-        <img class="reveal-photo" src="assets/figma-hero-left.png" alt="">
+        <img class="reveal-photo" src="assets/figma-hero-left.png" alt="" loading="lazy">
       </div>
       <div class="reveal-window reveal-window--two" aria-hidden="true">
-        <img class="reveal-photo" src="assets/figma-hero-right.png" alt="">
+        <img class="reveal-photo" src="assets/figma-hero-right.png" alt="" loading="lazy">
       </div>
 
       <div class="hero-copy">
@@ -225,10 +225,10 @@
           <button type="button" aria-label="Аккаунт" aria-pressed="false"><img src="assets/mobile-app-3.png" alt="" loading="lazy"></button>
         </div>
           <div class="app-phone" aria-label="Экраны приложения Дэос">
-            <img class="app-screen is-active" data-app-screen="0" src="assets/app-sensor.png" alt="Экран сенсора: тепловая карта боли">
-            <img class="app-screen" data-app-screen="1" src="assets/app-history.png" alt="Календарь и история наблюдений">
-            <img class="app-screen" data-app-screen="2" src="assets/app-articles.png" alt="Статьи о здоровье">
-            <img class="app-screen" data-app-screen="3" src="assets/app-profile.png" alt="Профиль и настройки сенсора">
+            <img class="app-screen is-active" data-app-screen="0" src="assets/app-sensor.png" alt="Экран сенсора: тепловая карта боли" fetchpriority="low">
+            <img class="app-screen" data-app-screen="1" src="assets/app-history.png" alt="Календарь и история наблюдений" fetchpriority="low">
+            <img class="app-screen" data-app-screen="2" src="assets/app-articles.png" alt="Статьи о здоровье" fetchpriority="low">
+            <img class="app-screen" data-app-screen="3" src="assets/app-profile.png" alt="Профиль и настройки сенсора" fetchpriority="low">
           </div>
           <div class="app-downloads" aria-label="Загрузка приложения">
             <button class="app-download" type="button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice"><img src="assets/store-ios.svg" alt="">скачать iOS</button><button class="app-download" type="button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice"><img src="assets/store-android.svg" alt="">скачать Android</button>
@@ -296,20 +296,20 @@
 
     <section class="attention-section" aria-labelledby="attention-title">
       <div class="attention-stage">
-        <img class="attention-photo attention-photo--one" src="assets/attention-1.png" alt="Сенсор на теле">
-        <img class="attention-photo attention-photo--two" src="assets/attention-2.png" alt="Сенсор на руке">
-        <img class="attention-photo attention-photo--three" src="assets/attention-3.png" alt="Сенсор на животе">
-        <img class="attention-photo attention-photo--four" src="assets/attention-4.png" alt="Сенсор на коже">
-        <img class="attention-photo attention-photo--five" src="assets/attention-5.png" alt="Сенсор на шее">
-        <img class="attention-photo attention-photo--six" src="assets/attention-6.png" alt="Сенсор на плече">
-        <img class="attention-photo attention-photo--seven" src="assets/attention-7.png" alt="Сенсор на ноге">
-        <img class="attention-photo attention-photo--eight" src="assets/attention-8.png" alt="Сенсор на руке">
+        <img class="attention-photo attention-photo--one" src="assets/attention-1.png" alt="Сенсор на теле" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--two" src="assets/attention-2.png" alt="Сенсор на руке" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--three" src="assets/attention-3.png" alt="Сенсор на животе" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--four" src="assets/attention-4.png" alt="Сенсор на коже" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--five" src="assets/attention-5.png" alt="Сенсор на шее" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--six" src="assets/attention-6.png" alt="Сенсор на плече" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--seven" src="assets/attention-7.png" alt="Сенсор на ноге" loading="lazy" fetchpriority="low">
+        <img class="attention-photo attention-photo--eight" src="assets/attention-8.png" alt="Сенсор на руке" loading="lazy" fetchpriority="low">
         <div class="mobile-attention-grid">
-          <img src="assets/attention-2.png" alt="Сенсор на плече" loading="lazy">
-          <img src="assets/attention-8.png" alt="Сенсор на животе" loading="lazy">
-          <img src="assets/attention-5.png" alt="Сенсор на коже" loading="lazy">
-          <img src="assets/attention-7.png" alt="Сенсор на теле" loading="lazy">
-          <img src="assets/attention-1.png" alt="Сенсор на теле" loading="lazy">
+          <img src="assets/attention-2.png" alt="Сенсор на плече" loading="lazy" fetchpriority="low">
+          <img src="assets/attention-8.png" alt="Сенсор на животе" loading="lazy" fetchpriority="low">
+          <img src="assets/attention-5.png" alt="Сенсор на коже" loading="lazy" fetchpriority="low">
+          <img src="assets/attention-7.png" alt="Сенсор на теле" loading="lazy" fetchpriority="low">
+          <img src="assets/attention-1.png" alt="Сенсор на теле" loading="lazy" fetchpriority="low">
         </div>
         <div class="attention-copy">
           <h2 id="attention-title">То, что мы чувствуем,<br> заслуживает внимания</h2>
@@ -322,17 +322,17 @@
       <h2 id="benefits-title">Продуман<br> до мелочей</h2>
       <div class="benefits-grid">
         <article class="benefit-card">
-          <img class="benefit-card__glow" src="assets/benefit-glow-1.webp" alt="" decoding="async">
+          <img class="benefit-card__glow" src="assets/benefit-glow-1.webp" alt="" decoding="async" loading="lazy" fetchpriority="low">
           <span class="benefit-card__number">01</span>
           <div class="benefit-card__copy"><h3>Постоянно следит</h3><p>Сенсор помогает наблюдать за состоянием в течение дня, а не только в момент обращения к нему</p></div>
         </article>
         <article class="benefit-card">
-          <img class="benefit-card__glow" src="assets/benefit-glow-2.webp" alt="" decoding="async">
+          <img class="benefit-card__glow" src="assets/benefit-glow-2.webp" alt="" decoding="async" loading="lazy" fetchpriority="low">
           <span class="benefit-card__number">02</span>
           <div class="benefit-card__copy"><h3>Комфортное ношение</h3><p>Тейп-основа позволяет быстро закрепить сенсор и после легко снять</p></div>
         </article>
         <article class="benefit-card">
-          <img class="benefit-card__glow" src="assets/benefit-glow-3.webp" alt="" decoding="async">
+          <img class="benefit-card__glow" src="assets/benefit-glow-3.webp" alt="" decoding="async" loading="lazy" fetchpriority="low">
           <span class="benefit-card__number">03</span>
           <div class="benefit-card__copy"><h3>Данные под рукой</h3><p>Отслеживайте интенсивность боли, её динамику в приложении</p></div>
         </article>
@@ -340,7 +340,7 @@
     </section>
 
     <section class="care-section" aria-labelledby="care-title">
-      <img src="assets/care-background.png" alt="Мама и ребёнок смотрят данные в телефоне">
+      <img src="assets/care-background.png" alt="Мама и ребёнок смотрят данные в телефоне" loading="lazy" fetchpriority="low">
       <h2 id="care-title">Первый шаг к заботе<br> о себе и близких</h2>
     </section>
 
@@ -348,17 +348,17 @@
       <h2 id="config-title">Доступные<br> конфигурации</h2>
       <div class="config-grid">
         <article class="config-card">
-          <img class="config-card__image" src="assets/config-classic.png" alt="Классический круглый сенсор Дэос на голубой тейп-основе">
+          <img class="config-card__image" src="assets/config-classic.png" alt="Классический круглый сенсор Дэос на голубой тейп-основе" loading="lazy" fetchpriority="low">
           <div class="config-card__details"><h3>Классический сенсор <span>10 см</span></h3><span class="config-card__price">5.559 ₽</span></div>
           <a class="config-card__button" href="#contacts">заказать</a>
         </article>
         <article class="config-card">
-          <img class="config-card__image" src="assets/config-xl.png" alt="Увеличенный сенсор Дэос на зелёной тейп-основе">
+          <img class="config-card__image" src="assets/config-xl.png" alt="Увеличенный сенсор Дэос на зелёной тейп-основе" loading="lazy" fetchpriority="low">
           <div class="config-card__details"><h3>Сенсор XL <span>18 см</span></h3><span class="config-card__price">8.559 ₽</span></div>
           <a class="config-card__button" href="#contacts">заказать</a>
         </article>
         <article class="config-card">
-          <img class="config-card__image" src="assets/config-stationary.png" alt="Стационарный сенсор с экраном для медицинских учреждений">
+          <img class="config-card__image" src="assets/config-stationary.png" alt="Стационарный сенсор с экраном для медицинских учреждений" loading="lazy" fetchpriority="low">
           <div class="config-card__details"><h3>Стационарный сенсор <span>для больниц</span></h3><span class="config-card__price">45.559 ₽</span></div>
           <a class="config-card__button" href="#contacts">заказать</a>
         </article>
@@ -400,10 +400,10 @@
     </section>
 
     <section class="order-section" id="contacts" aria-labelledby="order-title">
-      <img class="order-section__background" src="assets/order-background.png" alt="" aria-hidden="true">
+      <img class="order-section__background" src="assets/order-background.png" alt="" aria-hidden="true" loading="lazy" fetchpriority="low">
       <div class="order-sensor" aria-hidden="true">
         <div class="order-sensor__float">
-          <img class="order-sensor__image" src="assets/order-sensor.png" alt="">
+          <img class="order-sensor__image" src="assets/order-sensor.png" alt="" loading="lazy" fetchpriority="low">
         </div>
         <span class="order-sensor__hit"></span>
       </div>

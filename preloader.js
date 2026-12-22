@@ -57,7 +57,7 @@
   };
   document.addEventListener("deos:preloader-expired", dispose, { once: true });
   window.addEventListener("pageshow", (event) => { if (event.persisted) dispose(); }, { signal: input.signal });
-  finishTimer = window.setTimeout(() => finish("timeout"), 7500);
+  finishTimer = window.setTimeout(() => finish("timeout"), 10000);
 
   const waitResource = (element) => {
     if (boot.states.has(element)) return Promise.resolve(boot.states.get(element));
@@ -81,24 +81,68 @@
     }
     return true;
   };
-  const displayed = (node) => node && window.getComputedStyle(node).display !== "none";
+  const assetURL = (url) => new URL(url, document.baseURI).href;
+  const imageKey = (image) => {
+    if (image.currentSrc) return assetURL(image.currentSrc);
+    // A picture's currentSrc can still be empty while its selected file is in flight.
+    const picture = image.parentElement;
+    const source = picture?.tagName === "PICTURE" && [...picture.children].find((item) =>
+      item.tagName === "SOURCE" && (!item.media || window.matchMedia(item.media).matches));
+    const set = source?.srcset || image.srcset;
+    if (set) {
+      const candidate = set.trim().split(/\s+/)[0];
+      // Never pick a different density candidate on the browser's behalf.
+      return set.includes(",") || /\s/.test(set.trim()) ? image : assetURL(candidate);
+    }
+    return image.src ? assetURL(image.src) : image;
+  };
+
+  const startupImages = () => {
+    const images = new Map();
+    const backgrounds = new Set();
+    const readPaint = (style) => {
+      for (const value of [style.backgroundImage, style.maskImage, style.content]) {
+        if (!value) continue;
+        for (const match of value.matchAll(/url\((["']?)(.*?)\1\)/g)) {
+          if (match[2] && !match[2].startsWith("data:")) backgrounds.add(assetURL(match[2]));
+        }
+      }
+    };
+    const scan = (node) => {
+      const style = window.getComputedStyle(node);
+      if (style.display === "none") return;
+      if (style.visibility !== "hidden") {
+        if (node.tagName === "IMG" && (node.src || node.srcset)) {
+          const key = imageKey(node);
+          if (!images.has(key)) images.set(key, node);
+        }
+        readPaint(style);
+        for (const pseudo of ["::before", "::after"]) {
+          const layer = window.getComputedStyle(node, pseudo);
+          if (layer.content !== "none" && layer.content !== "normal" &&
+              layer.display !== "none" && layer.visibility !== "hidden") readPaint(layer);
+        }
+      }
+      for (const child of node.children) scan(child);
+    };
+    // Only the opening sequence blocks entry, not the gallery, app, or footer.
+    document.querySelectorAll(".deos-preloader__mark, .site-header, .hero, .story, .device-section, .scenarios-section").forEach(scan);
+    const jobs = [...images.values()].map((image) => {
+      if (image.loading === "lazy") image.loading = "eager";
+      return waitImage(image);
+    });
+    for (const url of backgrounds) {
+      if (images.has(url)) continue;
+      const image = new Image();
+      image.src = url;
+      jobs.push(waitImage(image));
+    }
+    return jobs;
+  };
 
   const start = () => {
     const files = [...document.querySelectorAll("[data-deos-critical]")].map(waitResource);
-    const images = [...document.querySelectorAll(".brand img, .hero img")].filter((image) =>
-      displayed(image.closest(".reveal-window") ?? image.parentElement));
-    const backgrounds = new Set();
-    document.querySelectorAll(".hero-grain, .site-header .menu-toggle").forEach((node) => {
-      if (!displayed(node)) return;
-      const paint = window.getComputedStyle(node).backgroundImage;
-      for (const match of paint.matchAll(/url\((["']?)(.*?)\1\)/g)) backgrounds.add(match[2]);
-    });
-    backgrounds.forEach((url) => {
-      const image = new Image();
-      image.src = url;
-      images.push(image);
-    });
-    const jobs = [...files, ...images.map(waitImage)];
+    const jobs = [...files, ...startupImages()];
     if (document.fonts) {
       jobs.push(document.fonts.load('450 48px "TT Firs Neue Edu"', "Дэос 0123456789%")
         .then((faces) => faces.length > 0));
