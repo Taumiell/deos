@@ -8,17 +8,55 @@
   <title>Дэос — сенсоры объективной оценки боли</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon-deos.svg">
   <link rel="preload" href="assets/tt-firs-neue-educational-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="popup.css">
-  <link rel="stylesheet" href="responsive.css">
-  <link rel="stylesheet" href="app-walkthrough.css">
+  <style>.deos-preloader { display: none; }</style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const states = new WeakMap();
+      const release = () => {
+        root.classList.remove("deos-loading");
+        clearTimeout(watchdog);
+        document.removeEventListener("load", record, true);
+        document.removeEventListener("error", record, true);
+      };
+      const expire = () => {
+        document.dispatchEvent(new Event("deos:preloader-expired"));
+        release();
+      };
+      const record = (event) => {
+        const node = event.target;
+        if (!(node instanceof Element)) return;
+        if (node.hasAttribute("data-deos-critical")) states.set(node, event.type === "load");
+        if (node.hasAttribute("data-deos-loader-part") && event.type === "error") expire();
+      };
+      const watchdog = setTimeout(expire, 10000);
+      window.deosPreloaderBoot = { states, release };
+      document.addEventListener("load", record, true);
+      document.addEventListener("error", record, true);
+      root.classList.add("deos-loading");
+    })();
+  </script>
+  <link rel="stylesheet" href="preloader.css" data-deos-loader-part>
+  <script src="preloader.js" defer data-deos-loader-part></script>
+  <link rel="stylesheet" href="styles.css" data-deos-critical>
+  <link rel="stylesheet" href="popup.css" data-deos-critical>
+  <link rel="stylesheet" href="responsive.css" data-deos-critical>
+  <link rel="stylesheet" href="app-walkthrough.css" data-deos-critical>
   <script src="sensor-3d.js" defer></script>
   <script src="story-lava.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js" defer data-deos-critical></script>
   <script src="popup.js" defer></script>
-  <script src="responsive.js" defer></script>
+  <script src="responsive.js" defer data-deos-critical></script>
 </head>
 <body>
+  <div class="deos-preloader" data-status="loading">
+    <div class="deos-preloader__mark" aria-hidden="true">
+      <img src="assets/preloader-mark.svg" width="104" height="121" alt="" fetchpriority="high">
+    </div>
+    <div class="deos-preloader__progress" role="progressbar" aria-label="Загрузка первого экрана" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span aria-hidden="true">0%</span>
+    </div>
+  </div>
   <header class="site-header" id="site-header">
     <nav class="nav-group nav-group--first" aria-label="Основная навигация">
       <a href="#solution">о продукте</a>
@@ -46,11 +84,11 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-heatmap" aria-hidden="true"><source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-gradient.svg"><img src="assets/hero-2026-gradient.svg" alt=""></picture>
+      <picture class="hero-heatmap" aria-hidden="true"><source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-gradient.svg"><img src="assets/hero-2026-gradient.svg" alt="" fetchpriority="high"></picture>
       <div class="hero-grain" aria-hidden="true"></div>
       <picture class="hero-person" aria-hidden="true">
         <source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-model.png">
-        <img src="assets/figma-hero-person.png" alt="">
+        <img src="assets/figma-hero-person.png" alt="" fetchpriority="high">
       </picture>
       <div class="hero-bottom-gradient" aria-hidden="true"></div>
 

@@ -1,0 +1,72 @@
+.deos-preloader {
+  --loader-mark-scale: 1;
+  --loader-mark-offset: 47.5px;
+  --loader-label-offset: 61px;
+  --loader-label-size: 48px;
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  overflow: hidden;
+  color: #171717;
+  background: #fbfbfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%23f1f1f1' d='M0 16h1v4H0zM22 16h2v4h-2z'/%3E%3Cpath fill='%23f2f2f2' d='M1 16h1v4H1z'/%3E%3Cpath fill='%23fafafa' d='M2 16h1v4H2z'/%3E%3C/svg%3E") repeat top left;
+  opacity: 1;
+  touch-action: none;
+  cursor: progress;
+  user-select: none;
+  transition: opacity .42s cubic-bezier(.22, 1, .36, 1);
+}
+.deos-loading .deos-preloader { display: block; }
+.deos-preloader.is-leaving { opacity: 0; }
+
+.deos-preloader__mark {
+  position: absolute;
+  top: calc(50% - var(--loader-mark-offset));
+  left: 50%;
+  width: 104px;
+  height: 121px;
+  transform: translate(-50%, -50%) scale(var(--loader-mark-scale));
+}
+.deos-preloader__mark img {
+  display: block;
+  width: 104px;
+  height: 121px;
+  transform-origin: 50% 50%;
+  animation: deos-preloader-turn 1.36s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+.deos-preloader__progress {
+  position: absolute;
+  top: calc(50% + var(--loader-label-offset));
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "TT Firs Neue Edu", Arial, sans-serif;
+  font-size: var(--loader-label-size);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+@keyframes deos-preloader-turn {
+  0% { transform: rotate(0deg); }
+  71%, 100% { transform: rotate(180deg); }
+}
+@media (max-width: 540px) {
+  .deos-preloader {
+    --loader-mark-scale: .82;
+    --loader-mark-offset: 39px;
+    --loader-label-offset: 50px;
+    --loader-label-size: 40px;
+  }
+}
+@media (max-width: 360px), (max-height: 440px) {
+  .deos-preloader {
+    --loader-mark-scale: .74;
+    --loader-mark-offset: 35px;
+    --loader-label-offset: 45px;
+    --loader-label-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deos-preloader { transition: none; }
+  .deos-preloader__mark img { animation: none; }
+}
