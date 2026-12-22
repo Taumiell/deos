@@ -1,0 +1,160 @@
+/* This concept-site notice is the Figma 855 × 415 pop-up, adapted to narrow viewports. */
+.project-notice {
+  box-sizing: border-box;
+  width: min(855px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(24px, 7.5vw, 64px);
+  border: 1px dashed #000;
+  border-radius: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #171717;
+  background-color: #fbfbfb;
+  background-image: radial-gradient(circle, #ededed 1.5px, transparent 2px);
+  background-size: 24px 24px;
+  background-position: 6px 2px;
+  font: inherit;
+  text-align: center;
+}
+.project-notice[open] { display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 7.5vw, 64px); }
+.project-notice::backdrop { background: rgb(23 23 23 / 32%); }
+html:has(.project-notice[open]) { overflow: hidden; }
+.project-notice__title {
+  flex: none;
+  width: 100%;
+  margin: 0;
+  color: #171717;
+  font-size: clamp(32px, 7.48vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.project-notice__copy {
+  flex: none;
+  width: min(601px, 100%);
+  margin: 0;
+  color: #171717;
+  font-size: clamp(16px, 2.82vw, 24px);
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -.01em;
+}
+.project-notice__copy u { text-underline-offset: .15em; }
+.project-notice__close {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #171717;
+  opacity: .63;
+  cursor: pointer;
+}
+.project-notice__close::before, .project-notice__close::after {
+  content: "";
+  grid-area: 1/1;
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.project-notice__close::after { transform: rotate(-45deg); }
+.project-notice__close:hover, .project-notice__close:focus-visible { opacity: 1; background: #ededed; }
+.project-notice__close:focus-visible { outline: 1px solid #171717; outline-offset: 3px; }
+
+/* These were visual labels in the mock. Native buttons preserve their appearance and add keyboard activation. */
+.app-downloads > .app-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 1px solid #171717;
+  border-radius: 8px;
+  background: #171717;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+.app-downloads > .app-download:is(:hover, :focus-visible) { background: #fbfbfb; color: #171717; }
+.app-downloads > .app-download:is(:hover, :focus-visible) img { filter: brightness(0); }
+@media (max-width: 520px) {
+  .project-notice { width: calc(100vw - 32px); padding: 45px 19px 30px; border-radius: 14px; }
+  .project-notice__title { font-size: clamp(27px, 8.3vw, 40px); }
+  .project-notice__close { top: 7px; right: 7px; width: 36px; height: 36px; }
+}
+
+.project-notice__copy a,
+.site-footer__author {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.site-footer__author {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.project-notice__copy a:hover, .site-footer__author:hover { opacity: .73; }
+.project-notice__copy a:focus-visible, .site-footer__author:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.project-notice--contact[open] {
+  justify-content: center;
+  min-height: min(415px, calc(100dvh - 32px));
+}
+.author-contact__links {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(24px, 7vw, 72px);
+  width: 100%;
+}
+.author-contact__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(11px, 2.4vw, 20px);
+  min-width: 0;
+  font-size: clamp(17px, 3.2vw, 24px);
+  line-height: 1.15;
+  text-decoration: none;
+}
+.author-contact__link img {
+  display: block;
+  width: clamp(72px, 26vw, 140px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transition: transform .24s ease;
+}
+.author-contact__link:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .15em; }
+.author-contact__link:focus-visible { outline: 1px dashed currentColor; outline-offset: 8px; border-radius: 5px; }
+@media (hover: hover) {
+  .author-contact__link:hover img { transform: translateY(-4px); }
+}
+@media (max-width: 520px) {
+  .project-notice--contact[open] { min-height: min(268px, calc(100dvh - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .author-contact__link:hover img { transform: none; }
+}

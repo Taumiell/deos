@@ -3,33 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Дэос — сенсор для наблюдения за изменениями боли во времени.">
-  <title>Дэос — от наблюдения к пониманию</title>
+  <meta name="theme-color" content="#fbfbfb">
+  <meta name="description" content="Дэос — сенсор для наблюдения за изменениями боли во времени.">
+  <title>Дэос — сенсоры объективной оценки боли</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-deos.svg">
   <link rel="preload" href="assets/tt-firs-neue-educational-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="app-walkthrough.css">
+  <script src="sensor-3d.js" defer></script>
+  <script src="story-lava.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="popup.js" defer></script>
+  <script src="responsive.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="site-header">
     <nav class="nav-group nav-group--first" aria-label="Основная навигация">
-      <a href="#device">о продукте</a>
-      <a href="#how-it-works">как работает</a>
+      <a href="#solution">о продукте</a>
+      <a href="#device">как работает</a>
     </nav>
     <nav class="nav-group nav-group--second" aria-label="Дополнительная навигация">
       <a href="#testimonials">отзывы</a>
       <a href="#faq">частые вопросы</a>
       <a href="#contacts">контакты</a>
     </nav>
-    <a class="brand" href="#top" aria-label="Дэос — на главную">
-      <img src="assets/deos-wordmark.svg" alt="Дэос">
+    <a class="brand" href="#top" aria-label="Дэос — на главную">
+      <picture><source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-logo.svg"><img src="assets/figma-hero-logo.svg" alt="Дэос"></picture>
     </a>
     <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="compact-menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="compact-menu" id="compact-menu" aria-label="Компактная навигация" hidden>
-      <a href="#device">о продукте</a>
-      <a href="#how-it-works">как работает</a>
+      <a href="#solution">о продукте</a>
+      <a href="#device">как работает</a>
       <a href="#testimonials">отзывы</a>
       <a href="#faq">частые вопросы</a>
       <a href="#contacts">контакты</a>
@@ -38,79 +46,365 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-photo" aria-hidden="true">
-        <img src="assets/hero-background.png" alt="">
-      </div>
-      <img class="hero-heatmap" src="assets/hero-heatmap.svg" alt="" aria-hidden="true">
-      <div class="hero-person" aria-hidden="true">
-        <img src="assets/hero-man.png" alt="">
-      </div>
+      <picture class="hero-heatmap" aria-hidden="true"><source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-gradient.svg"><img src="assets/hero-2026-gradient.svg" alt=""></picture>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <picture class="hero-person" aria-hidden="true">
+        <source media="(max-width: 640px), (max-width: 900px) and (max-aspect-ratio: 4/5)" srcset="assets/mobile-hero-model.png">
+        <img src="assets/figma-hero-person.png" alt="">
+      </picture>
       <div class="hero-bottom-gradient" aria-hidden="true"></div>
 
       <div class="reveal-window reveal-window--one" aria-hidden="true">
-        <img class="reveal-man" src="assets/hero-background.png" alt="">
-        <span class="reveal-sensor"></span>
+        <img class="reveal-photo" src="assets/figma-hero-left.png" alt="">
       </div>
       <div class="reveal-window reveal-window--two" aria-hidden="true">
-        <img class="reveal-man" src="assets/hero-background.png" alt="">
+        <img class="reveal-photo" src="assets/figma-hero-right.png" alt="">
       </div>
 
       <div class="hero-copy">
-        <h1 id="hero-title">От наблюдения<br>к пониманию</h1>
+        <h1 id="hero-title">Замечайте то,<br>что трудно описать</h1>
         <div class="hero-aside">
-          <p>Новый способ увидеть изменения, которые сложно описать словами.</p>
+          <p>Сенсоры объективной оценки боли</p>
           <a class="hero-cta" href="#device">
             <span>купить</span>
-            <img src="assets/arrow-right.svg" alt="" aria-hidden="true">
+            <img src="assets/hero-2026-arrow.svg" alt="" aria-hidden="true">
           </a>
         </div>
       </div>
 
-      <button class="focus-target focus-target--one" type="button" aria-label="Показать сенсор на изображении">
+      <button class="focus-target focus-target--one" type="button" aria-label="Показать сенсор на изображении">
         <span class="visually-hidden">Показать изображение сенсора</span>
       </button>
       <button class="focus-target focus-target--two" type="button" aria-label="Показать чёткое изображение"></button>
     </section>
 
-    <section class="story" id="how-it-works" aria-label="Проблема и решение">
+    <section class="story" id="how-it-works" aria-label="Проблема и решение">
+      <span class="solution-anchor" id="solution" aria-hidden="true"></span>
       <div class="story-stage">
-        <img class="problem-glow" src="assets/problem-heatmap.svg" alt="" aria-hidden="true">
+        <img class="problem-glow" src="assets/figma-problem-gradient.svg" alt="" aria-hidden="true">
         <div class="problems">
-          <p class="problem problem--one">Проблема<br>описать<br>переменную боль</p>
-          <p class="problem problem--two">Сложность<br>отслеживания<br>состояния</p>
-          <p class="problem problem--three">Разные<br>диагнозы</p>
+          <p class="problem problem--one"><span>Проблема описать переменную боль</span></p>
+          <p class="problem problem--two"><span>Сложность отслеживания состояния</span></p>
+          <p class="problem problem--three"><span>Разные диагнозы</span></p>
         </div>
         <div class="solution">
-          <img class="solution-glow" src="assets/solution-heatmap.svg" alt="" aria-hidden="true">
+          <img class="solution-glow" src="assets/figma-solution-gradient.svg" alt="" aria-hidden="true">
           <p class="solution-label">решение</p>
-          <p class="solution-copy">Сенсор отслеживает динамику боли, собирает их&nbsp;для&nbsp;пользователя или&nbsp;медицинского специалиста</p>
+          <p class="solution-copy">Сенсор отслеживает динамику боли, собирает данные для пользователя и медицинского специалиста</p>
         </div>
       </div>
     </section>
 
     <section class="device-section" id="device" aria-labelledby="device-title">
       <div class="device-stage">
-        <h2 id="device-title">Дэос — современный подход<br>к повседневной боли</h2>
-        <img class="device-render" src="assets/device-cutout.png" alt="Круглый сенсор Дэос на тонком голубом клеевом тейпе">
-        <svg class="callout-line" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M645 361 L727 279 H953.5"></path>
-        </svg>
-        <div class="device-pins" aria-label="Особенности устройства">
-          <button class="device-pin is-active" type="button" data-feature="0" aria-label="Сенсорный модуль"></button>
-          <button class="device-pin" type="button" data-feature="1" aria-label="Индикаторы заряда"></button>
-          <button class="device-pin" type="button" data-feature="2" aria-label="Разъём USB-C"></button>
-          <button class="device-pin" type="button" data-feature="3" aria-label="Клейкий тейп"></button>
+        <h2 id="device-title">Дэос — современный подход <br>к повседневной боли</h2>
+        <div class="device-visual" aria-hidden="true">
+          <img class="device-render" src="assets/figma-device-render.png" alt="">
+          <canvas class="device-canvas"></canvas>
         </div>
-        <article class="feature-card" aria-live="polite">
-          <span class="feature-count">01</span>
-          <p class="feature-copy">Сенсорный модуль&nbsp;— собирает и&nbsp;обрабатывает данные, на&nbsp;которых основана работа устройства</p>
+        <svg class="callout-line" aria-hidden="true">
+          <path></path>
+        </svg>
+        <div class="device-pins" role="group" aria-label="Метки на сенсоре">
+          <button class="device-pin" type="button" data-feature="0" aria-label="Сенсорный модуль" aria-pressed="true" title="Сенсорный модуль" hidden></button>
+          <button class="device-pin" type="button" data-feature="1" aria-label="Индикаторы заряда" aria-pressed="false" title="Индикаторы заряда" hidden></button>
+          <button class="device-pin" type="button" data-feature="2" aria-label="Разъём USB-C" aria-pressed="false" title="Разъём USB-C" hidden></button>
+          <button class="device-pin" type="button" data-feature="3" aria-label="Клейкий тейп" aria-pressed="false" title="Клейкий тейп" hidden></button>
+        </div>
+        <article class="feature-card">
+          <div class="device-steps" role="group" aria-label="Детали сенсора">
+            <button type="button" data-feature="0" aria-label="Сенсорный модуль" aria-pressed="true" title="Сенсорный модуль">01</button>
+            <button type="button" data-feature="1" aria-label="Индикаторы заряда" aria-pressed="false" title="Индикаторы заряда">02</button>
+            <button type="button" data-feature="2" aria-label="Разъём USB-C" aria-pressed="false" title="Разъём USB-C">03</button>
+            <button type="button" data-feature="3" aria-label="Клейкий тейп" aria-pressed="false" title="Клейкий тейп">04</button>
+          </div>
+          <div class="feature-details" aria-live="polite" aria-atomic="true">
+            <span class="feature-count" aria-hidden="true">01</span>
+            <p class="feature-copy">Сенсорный модуль — собирает и обрабатывает данные, на которых основана работа устройства</p>
+          </div>
         </article>
       </div>
     </section>
 
-    <div class="page-anchors" aria-hidden="true">
-      <span id="testimonials"></span><span id="faq"></span><span id="contacts"></span>
-    </div>
+    <section class="scenarios-section" id="scenarios" aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">Одна технология<br>— два сценария</h2>
+      <div class="scenario-cards">
+        <article class="scenario-card scenario-card--private">
+          <img src="assets/scenario-private-bg.png" alt="Сенсор Дэос на ноге человека дома">
+          <picture class="scenario-card__frost" aria-hidden="true">
+            <source media="(max-width: 640px)" srcset="assets/scenario-private-mobile-focus.webp">
+            <img src="assets/scenario-private-frost.webp" alt="" decoding="async">
+          </picture>
+          <div class="scenario-card__copy">
+            <h3>Для частных<br>пользователей</h3>
+            <p>Отслеживайте интенсивность боли, её динамику и сохраняйте наблюдения о самочувствии</p>
+          </div>
+        </article>
+        <article class="scenario-card scenario-card--medical">
+          <img src="assets/scenario-medical-bg.png" alt="Врач беседует с пациентом в кабинете">
+          <picture class="scenario-card__frost" aria-hidden="true">
+            <source media="(max-width: 640px)" srcset="assets/scenario-medical-mobile-focus.webp">
+            <img src="assets/scenario-medical-frost.webp" alt="" decoding="async">
+          </picture>
+          <div class="scenario-card__copy">
+            <h3>Для медицинских<br>учреждений</h3>
+            <p>Инструмент для последовательного наблюдения за состоянием пациента и сбора анамнеза</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="app-section" id="app" aria-labelledby="app-title">
+      <div class="app-intro-mobile" aria-hidden="true"><p>Приложение Дэос доступно на всех устройствах</p></div>
+      <div class="app-runway">
+      <div class="app-stage">
+        <div class="app-information">
+          <h2 id="app-title">Приложение Дэос доступно на всех устройствах</h2>
+          <div class="app-bubbles" aria-live="polite">
+            <article class="app-bubble is-active" data-app-step="0">
+              <span class="app-bubble__label"><img src="assets/bubble-sensor.svg" alt="">сенсор</span>
+              <p>Смотрите, где ощущается боль и как меняется её интенсивность.</p>
+            </article>
+            <article class="app-bubble" data-app-step="1" aria-hidden="true">
+              <span class="app-bubble__label"><img src="assets/bubble-history.svg" alt="">календарь</span>
+              <p>Возвращайтесь к наблюдениям за любой день. График и краткая сводка помогают увидеть изменения со временем.</p>
+            </article>
+            <article class="app-bubble" data-app-step="2" aria-hidden="true">
+              <span class="app-bubble__label"><img src="assets/bubble-articles.svg" alt="">статьи</span>
+              <p>Читайте короткие материалы о сне, движении и самочувствии. Сохраняйте интересное, чтобы вернуться позже.</p>
+            </article>
+            <article class="app-bubble" data-app-step="3" aria-hidden="true">
+              <span class="app-bubble__label"><img src="assets/bubble-profile.svg" alt="">аккаунт</span>
+              <p>Подключайте сенсор, проверяйте его настройки и управляйте уведомлениями в одном месте.</p>
+            </article>
+          </div>
+        </div>
+        <div class="app-preview">
+        <div class="mobile-app-tabs" role="group" aria-label="Экраны приложения">
+          <button type="button" aria-label="Сенсор" aria-pressed="true"><img src="assets/mobile-app-thumb-0.png" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Календарь" aria-pressed="false"><img src="assets/mobile-app-1.png" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Статьи" aria-pressed="false"><img src="assets/mobile-app-2.png" alt="" loading="lazy"></button>
+          <button type="button" aria-label="Аккаунт" aria-pressed="false"><img src="assets/mobile-app-3.png" alt="" loading="lazy"></button>
+        </div>
+          <div class="app-phone" aria-label="Экраны приложения Дэос">
+            <img class="app-screen is-active" data-app-screen="0" src="assets/app-sensor.png" alt="Экран сенсора: тепловая карта боли">
+            <img class="app-screen" data-app-screen="1" src="assets/app-history.png" alt="Календарь и история наблюдений">
+            <img class="app-screen" data-app-screen="2" src="assets/app-articles.png" alt="Статьи о здоровье">
+            <img class="app-screen" data-app-screen="3" src="assets/app-profile.png" alt="Профиль и настройки сенсора">
+          </div>
+          <div class="app-downloads" aria-label="Загрузка приложения">
+            <button class="app-download" type="button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice"><img src="assets/store-ios.svg" alt="">скачать iOS</button><button class="app-download" type="button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice"><img src="assets/store-android.svg" alt="">скачать Android</button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="app-mobile-outro"></div>
+    </section>
+
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Выберите подходящий план</h2>
+      <div class="mobile-pricing-tabs" role="group" aria-label="Выбрать тариф">
+        <button type="button" aria-pressed="false">базовый</button>
+        <button type="button" aria-pressed="true">плюс</button>
+        <button type="button" aria-pressed="false">про</button>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card pricing-card--basic">
+          <div class="pricing-card__heading">
+            <h3>Базовый</h3>
+            <p class="pricing-card__price">0<span>₽/мес.</span></p>
+            <p class="pricing-card__for">Для знакомства с устройством</p>
+          </div>
+          <ul class="pricing-card__features">
+            <li>карта боли</li>
+            <li>оценка интенсивности</li>
+            <li>короткие заметки</li>
+            <li>история за месяц</li>
+          </ul>
+          <button type="button" class="pricing-card__button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice">попробовать</button>
+        </article>
+        <article class="pricing-card pricing-card--plus">
+          <img class="pricing-card__glow" src="assets/tariff-gradient.svg" alt="" aria-hidden="true">
+          <div class="pricing-card__heading">
+            <h3>Плюс</h3>
+            <p class="pricing-card__price">299<span>₽/мес.</span></p>
+            <p class="pricing-card__for">Для отслеживания изменения состояния и динамики</p>
+          </div>
+          <ul class="pricing-card__features">
+            <li>все функции базового плана</li>
+            <li>календарь</li>
+            <li>дневник симптомов</li>
+            <li>отметки сна, стресса и нагрузки</li>
+            <li>графики изменений</li>
+          </ul>
+          <button type="button" class="pricing-card__button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice">попробовать</button>
+        </article>
+        <article class="pricing-card pricing-card--pro">
+          <div class="pricing-card__heading">
+            <h3>Про</h3>
+            <p class="pricing-card__price">499<span>₽/мес.</span></p>
+            <p class="pricing-card__for">Для регулярного наблюдения за состоянием и советов с врачом</p>
+          </div>
+          <ul class="pricing-card__features">
+            <li>все функции плана плюс</li>
+            <li>ИИ-анализ записей</li>
+            <li>сводка для врача</li>
+            <li>экспорт отчёта PDF</li>
+          </ul>
+          <button type="button" class="pricing-card__button" data-project-notice aria-haspopup="dialog" aria-controls="project-notice">попробовать</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="attention-section" aria-labelledby="attention-title">
+      <div class="attention-stage">
+        <img class="attention-photo attention-photo--one" src="assets/attention-1.png" alt="Сенсор на теле">
+        <img class="attention-photo attention-photo--two" src="assets/attention-2.png" alt="Сенсор на руке">
+        <img class="attention-photo attention-photo--three" src="assets/attention-3.png" alt="Сенсор на животе">
+        <img class="attention-photo attention-photo--four" src="assets/attention-4.png" alt="Сенсор на коже">
+        <img class="attention-photo attention-photo--five" src="assets/attention-5.png" alt="Сенсор на шее">
+        <img class="attention-photo attention-photo--six" src="assets/attention-6.png" alt="Сенсор на плече">
+        <img class="attention-photo attention-photo--seven" src="assets/attention-7.png" alt="Сенсор на ноге">
+        <img class="attention-photo attention-photo--eight" src="assets/attention-8.png" alt="Сенсор на руке">
+        <div class="mobile-attention-grid">
+          <img src="assets/attention-2.png" alt="Сенсор на плече" loading="lazy">
+          <img src="assets/attention-8.png" alt="Сенсор на животе" loading="lazy">
+          <img src="assets/attention-5.png" alt="Сенсор на коже" loading="lazy">
+          <img src="assets/attention-7.png" alt="Сенсор на теле" loading="lazy">
+          <img src="assets/attention-1.png" alt="Сенсор на теле" loading="lazy">
+        </div>
+        <div class="attention-copy">
+          <h2 id="attention-title">То, что мы чувствуем,<br> заслуживает внимания</h2>
+          <a class="attention-cta" href="#contacts">купить <img src="assets/attention-arrow.svg" alt=""></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-section" id="benefits" aria-labelledby="benefits-title">
+      <h2 id="benefits-title">Продуман<br> до мелочей</h2>
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <img class="benefit-card__glow" src="assets/benefit-glow-1.webp" alt="" decoding="async">
+          <span class="benefit-card__number">01</span>
+          <div class="benefit-card__copy"><h3>Постоянно следит</h3><p>Сенсор помогает наблюдать за состоянием в течение дня, а не только в момент обращения к нему</p></div>
+        </article>
+        <article class="benefit-card">
+          <img class="benefit-card__glow" src="assets/benefit-glow-2.webp" alt="" decoding="async">
+          <span class="benefit-card__number">02</span>
+          <div class="benefit-card__copy"><h3>Комфортное ношение</h3><p>Тейп-основа позволяет быстро закрепить сенсор и после легко снять</p></div>
+        </article>
+        <article class="benefit-card">
+          <img class="benefit-card__glow" src="assets/benefit-glow-3.webp" alt="" decoding="async">
+          <span class="benefit-card__number">03</span>
+          <div class="benefit-card__copy"><h3>Данные под рукой</h3><p>Отслеживайте интенсивность боли, её динамику в приложении</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="care-section" aria-labelledby="care-title">
+      <img src="assets/care-background.png" alt="Мама и ребёнок смотрят данные в телефоне">
+      <h2 id="care-title">Первый шаг к заботе<br> о себе и близких</h2>
+    </section>
+
+    <section class="config-section" id="configurations" aria-labelledby="config-title">
+      <h2 id="config-title">Доступные<br> конфигурации</h2>
+      <div class="config-grid">
+        <article class="config-card">
+          <img class="config-card__image" src="assets/config-classic.png" alt="Классический круглый сенсор Дэос на голубой тейп-основе">
+          <div class="config-card__details"><h3>Классический сенсор <span>10 см</span></h3><span class="config-card__price">5.559 ₽</span></div>
+          <a class="config-card__button" href="#contacts">заказать</a>
+        </article>
+        <article class="config-card">
+          <img class="config-card__image" src="assets/config-xl.png" alt="Увеличенный сенсор Дэос на зелёной тейп-основе">
+          <div class="config-card__details"><h3>Сенсор XL <span>18 см</span></h3><span class="config-card__price">8.559 ₽</span></div>
+          <a class="config-card__button" href="#contacts">заказать</a>
+        </article>
+        <article class="config-card">
+          <img class="config-card__image" src="assets/config-stationary.png" alt="Стационарный сенсор с экраном для медицинских учреждений">
+          <div class="config-card__details"><h3>Стационарный сенсор <span>для больниц</span></h3><span class="config-card__price">45.559 ₽</span></div>
+          <a class="config-card__button" href="#contacts">заказать</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="testimonials" aria-labelledby="reviews-title">
+      <div class="reviews-heading">
+        <h2 id="reviews-title">Обратная связь<br> о продукте</h2>
+        <div class="reviews-rating" aria-label="Рейтинг 4,8 на основе более 500 отзывов">
+          <strong>4.8</strong><span><img src="assets/review-stars.svg" alt="Пять звёзд"><small>500+ отзывов</small></span>
+        </div>
+      </div>
+      <div class="reviews-track" aria-label="Отзывы о продукте" tabindex="0">
+        <article class="review-card"><p>«Мне стало проще следить за самочувствием ребёнка, особенно когда он сам не может объяснить, что его беспокоит»</p><div class="review-card__person"><span>Анна Смирнова　5<img src="assets/review-star.svg" alt="звёзд"></span><small>Проблема постановки разных диагнозов</small></div></article>
+        <article class="review-card"><p>«Удобно наблюдать за изменениями боли во время восстановления после травмы и делиться результатами с лечащим врачом»</p><div class="review-card__person"><span>Александр Морозов　5<img src="assets/review-star.svg" alt="звёзд"></span><small>Реабилитация после травмы</small></div></article>
+        <article class="review-card"><p>«Раньше мне было сложно объяснить врачу, когда и насколько сильно у меня болит спина. Теперь я могу показать историю своих ощущений»</p><div class="review-card__person"><span>Алла Стрельцова　5<img src="assets/review-star.svg" alt="звёзд"></span><small>Хроническая боль в спине</small></div></article>
+        <article class="review-card"><p>«Мне нравится, что не нужно каждый раз долго заполнять дневник. Посмотрел данные, добавил пару слов о том, — и всё сохранилось»</p><div class="review-card__person"><span>Ольга Рыбова　4<img src="assets/review-star.svg" alt="звёзд"></span><small>Экономия времени</small></div></article>
+        <article class="review-card"><p>«К вечеру рука часто начинает болеть сильнее. Раньше казалось, что это происходит случайно, а теперь хотя бы вижу, в какие дни так было»</p><div class="review-card__person"><span>Николай Маратов　5<img src="assets/review-star.svg" alt="звёзд"></span><small>Отслеживание состояния</small></div></article>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq-grid">
+        <div class="faq-column">
+          <details class="faq-item"><summary>Что такое Дэос?<img src="assets/faq-plus.svg" alt=""></summary><p>Дэос — носимый сенсор для наблюдения за болью. Он помогает видеть, как меняется состояние со временем, и сохранять эти данные.</p></details>
+          <details class="faq-item"><summary>Как пользоваться сенсором?<img src="assets/faq-plus.svg" alt=""></summary><p>Закрепите его на коже с помощью тонкой тейп-основы. После можно отслеживать динамику в приложении и дополнять состояние заметками.</p></details>
+          <details class="faq-item"><summary>Покажет ли Дэос, где именно болит?<img src="assets/faq-plus.svg" alt=""></summary><p>В приложении зона боли отображается на карте тела. Вы также можете уточнить её расположение и отметить свои ощущения.</p></details>
+          <details class="faq-item"><summary>Будет ли приложение полезно без подписки?<img src="assets/faq-plus.svg" alt=""></summary><p>Да. В бесплатном плане доступны карта боли, отметка интенсивности, заметки, недавняя история и статьи. Подписка добавляет календарь, подробную аналитику и отчёты.</p></details>
+        </div>
+        <div class="faq-column">
+          <details class="faq-item"><summary>Что можно записать самостоятельно?<img src="assets/faq-plus.svg" alt=""></summary><p>Интенсивность боли, симптомы и обстоятельства дня — например, сон, нагрузку или стресс. Это помогает сохранить детали, которые легко забыть.</p></details>
+          <details class="faq-item"><summary>Как заряжается устройство?<img src="assets/faq-plus.svg" alt=""></summary><p>Через разъём USB‑C. Индикаторы на корпусе показывают уровень заряда.</p></details>
+          <details class="faq-item"><summary>Можно ли показать данные врачу?<img src="assets/faq-plus.svg" alt=""></summary><p>Да. История наблюдений поможет точнее рассказать, когда возникала боль и как она менялась. В плане «Про» предусмотрена краткая сводка для приёма.</p></details>
+          <details class="faq-item"><summary>Нужно ли постоянно носить сенсор?<img src="assets/faq-plus.svg" alt=""></summary><p>Нет, предполагается, что вы сможете использовать его тогда, когда хотите понаблюдать за состоянием. Тонкая тейп-основа помогает быстро закрепить устройство.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="contacts" aria-labelledby="order-title">
+      <img class="order-section__background" src="assets/order-background.png" alt="" aria-hidden="true">
+      <div class="order-sensor" aria-hidden="true">
+        <div class="order-sensor__float">
+          <img class="order-sensor__image" src="assets/order-sensor.png" alt="">
+        </div>
+        <span class="order-sensor__hit"></span>
+      </div>
+      <div class="order-content">
+        <h2 id="order-title">Поможем подобрать сенсор для вас</h2>
+        <form class="order-form" method="dialog" novalidate>
+          <label class="visually-hidden" for="order-name">Имя</label>
+          <input id="order-name" name="name" type="text" autocomplete="name" placeholder="Имя">
+          <label class="visually-hidden" for="order-phone">Телефон</label>
+          <input id="order-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
+          <label class="order-consent"><input type="checkbox" name="consent"><span>Я согласен(на) на обработку персональных данных в соответствии с политикой конфиденциальности</span></label>
+          <button type="submit" data-project-notice aria-haspopup="dialog" aria-controls="project-notice">заказать</button>
+        </form>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer">
+    <nav aria-label="Навигация в подвале"><a href="#solution">о продукте</a><a href="#device">как работает</a><a href="#testimonials">отзывы</a><a href="#faq">частые вопросы</a><a href="#contacts">контакты</a></nav>
+    <img class="site-footer__logo" src="assets/footer-logo.svg" alt="Дэос">
+    <div class="site-footer__credits"><p>автор: <button class="site-footer__author" type="button" data-author-contact aria-haspopup="dialog" aria-controls="author-contact">Маргарита Зайко</button></p><p>куратор: Екатерина Волкова</p></div>
+    <p class="site-footer__notice">проект является студенческим. продукт не существует в реальности</p>
+    <a class="site-footer__top" href="#top" aria-label="Вернуться наверх"><img src="assets/footer-up.svg" alt=""></a>
+  </footer>
+  <dialog class="project-notice" id="project-notice" aria-labelledby="project-notice-title" aria-describedby="project-notice-copy">
+    <button class="project-notice__close" type="button" aria-label="Закрыть" autofocus></button>
+    <h2 class="project-notice__title" id="project-notice-title">Спасибо за интерес к продукту!</h2>
+    <p class="project-notice__copy" id="project-notice-copy">Проект является концептом студентки Школы дизайна Зайко Маргариты. Если вашему продукту нужен промо-лендинг — напишите мне в <a href="https://t.me/ritazaiko" target="_blank" rel="noopener noreferrer">Телеграме</a> или <a href="https://vk.ru/some0ne1" target="_blank" rel="noopener noreferrer">ВК</a>.</p>
+  </dialog>
+  <dialog class="project-notice project-notice--contact" id="author-contact" aria-labelledby="author-contact-title">
+    <button class="project-notice__close" type="button" aria-label="Закрыть" autofocus></button>
+    <h2 class="visually-hidden" id="author-contact-title">Связаться с Маргаритой Зайко</h2>
+    <div class="author-contact__links">
+      <a class="author-contact__link" href="https://t.me/ritazaiko" target="_blank" rel="noopener noreferrer">
+        <img src="assets/contact-telegram.svg" alt="" width="140" height="140"><span>Telegram</span>
+      </a>
+      <a class="author-contact__link" href="https://vk.ru/some0ne1" target="_blank" rel="noopener noreferrer">
+        <img src="assets/contact-vk.svg" alt="" width="140" height="140"><span>VK</span>
+      </a>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="894.195" height="595.352" viewBox="0 0 894.195 595.352" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 51">
+<g id="Vector 18" filter="url(#filter0_f_0_33)">
+<path d="M494.78 473.97C414.746 389.062 356.873 377.812 304.624 331.772C212.567 274.629 411.58 235.233 471.407 296.722C535.789 327.86 567.165 334.988 620.735 331.105C707.668 324.803 824.324 220.374 755.645 431.396C744.204 487.12 593.9 579.126 494.78 473.97Z" fill="#F4D573"/>
+</g>
+<g id="Ellipse 48" filter="url(#filter1_f_0_33)">
+<ellipse cx="239.062" cy="159.484" rx="177.311" ry="58.8083" transform="rotate(22.1242 239.062 159.484)" fill="#F4D573"/>
+</g>
+<g id="Ellipse 45" filter="url(#filter2_f_0_33)">
+<path d="M257.511 142.33C225.769 159.158 204.074 195.037 204.074 222.162C204.074 246.785 312.435 344.287 339.215 360.79C367.655 378.315 370.5 297.905 414.924 297.905C448.598 297.905 522.216 279.523 547.723 268.854C587.555 252.194 791.494 308.016 791.494 209.373C791.494 96.8504 477.711 174.793 428.981 175.094C388.804 175.094 285.186 127.659 257.511 142.33Z" fill="#BCCF8E"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_33" x="207.391" y="192.358" width="642.294" height="402.995" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="36.65" result="effect1_foregroundBlur_0_33"/>
+</filter>
+<filter id="filter1_f_0_33" x="-1.90735e-06" y="0" width="478.123" height="318.968" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="36.65" result="effect1_foregroundBlur_0_33"/>
+</filter>
+<filter id="filter2_f_0_33" x="101.374" y="36.8146" width="792.82" height="429.174" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="51.35" result="effect1_foregroundBlur_0_33"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="992.178" height="656.575" viewBox="0 0 992.178 656.575" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 51">
+<g id="Vector 18" filter="url(#filter0_f_0_8)">
+<path d="M552.281 528.633C461.328 432.141 395.56 419.356 336.183 367.035C231.567 302.096 457.731 257.326 525.72 327.203C598.886 362.589 634.541 370.69 695.421 366.277C794.213 359.115 926.785 240.439 848.736 480.25C835.734 543.577 664.925 648.136 552.281 528.633Z" fill="#F4D573"/>
+</g>
+<g id="Ellipse 48" filter="url(#filter1_f_0_8)">
+<ellipse cx="261.676" cy="171.242" rx="201.501" ry="66.8315" transform="rotate(22.1242 261.676 171.242)" fill="#F4D573"/>
+</g>
+<g id="Ellipse 45" filter="url(#filter2_f_0_8)">
+<path d="M282.644 151.748C246.571 170.871 221.917 211.645 221.917 242.47C221.917 270.454 345.061 381.257 375.495 400.012C407.814 419.928 411.047 328.548 461.533 328.548C499.8 328.548 583.462 307.657 612.449 295.533C657.715 276.601 889.478 340.038 889.478 227.937C889.478 100.063 532.886 188.64 477.507 188.982C431.849 188.982 314.095 135.075 282.644 151.748Z" fill="#BCCF8E"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_8" x="235.685" y="218.601" width="709.921" height="437.974" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="36.65" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<filter id="filter1_f_0_8" x="0" y="0" width="523.352" height="342.484" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="36.65" result="effect1_foregroundBlur_0_8"/>
+</filter>
+<filter id="filter2_f_0_8" x="119.217" y="45.848" width="872.961" height="459.703" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="51.35" result="effect1_foregroundBlur_0_8"/>
+</filter>
+</defs>
+</svg>

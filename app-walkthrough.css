@@ -1,0 +1,129 @@
+/* App screen sequence. One native sticky panel; vertical scroll remains the page's scroll. */
+.app-intro-mobile, .app-mobile-outro { display: none; }
+.app-runway { height: 100%; }
+.app-preview { position: relative; }
+.app-stage .mobile-app-tabs {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -48px;
+  display: grid;
+  width: 40px;
+  gap: 5px;
+}
+.app-stage .mobile-app-tabs button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 63px;
+  border: 0;
+  border-radius: 9px;
+  padding: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+.app-stage .mobile-app-tabs button[aria-pressed="true"] { background: transparent; }
+.app-stage .mobile-app-tabs button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10px -9px;
+  border-radius: 38%;
+  background: radial-gradient(ellipse at 42% 42%, rgb(142 191 235 / 92%) 5%, rgb(183 218 236 / 82%) 35%, rgb(200 222 147 / 44%) 54%, transparent 76%);
+  filter: blur(6px);
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity .25s ease, transform .35s ease;
+}
+.app-stage .mobile-app-tabs button[aria-pressed="true"]::before { opacity: 1; transform: scale(1.09); }
+.app-stage .mobile-app-tabs button img {
+  display: block;
+  width: 28px;
+  height: 57px;
+  object-fit: contain;
+  border-radius: 4px;
+  transition: transform .25s ease;
+}
+.app-stage .mobile-app-tabs button[aria-pressed="true"] img { transform: scale(1.055); }
+.app-stage .mobile-app-tabs button:focus-visible { outline: 1px solid #171717; outline-offset: 3px; }
+.app-stage .app-bubble { transition: none; }
+.app-stage .app-bubble.is-active, .app-stage .app-screen.is-active { animation: app-content-in .2s ease-out both; }
+@keyframes app-content-in { from { opacity: .76; } to { opacity: 1; } }
+
+/* Separation between the heading, interactive geometry and detail cards. */
+.device-stage { --device-model-top: clamp(235px, 29vh, 275px); }
+.device-visual { width: 61vw; bottom: clamp(35px, 6.4vh, 65px); }
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .app-stage .mobile-app-tabs { left: -44px; }
+  .app-stage .mobile-app-tabs button { width: 36px; }
+  .device-visual { width: 58vw; }
+}
+
+@media (max-width: 640px) {
+  .app-section {
+    --app-pin-top: 72px;
+    --app-panel-height: calc(100svh - var(--app-pin-top));
+    --app-sequence-length: clamp(720px, 118svh, 960px);
+    --app-copy-height: clamp(121px, 17svh, 138px);
+    --app-stack-gap: clamp(17px, 4.7svh, 40px);
+    height: auto;
+  }
+  .app-intro-mobile { display: block; padding: 18px var(--edge) 32px; }
+  .app-intro-mobile p { width: min(285px,100%); margin: 0; font-size: var(--section-title); line-height: 1; }
+  .app-runway { position: relative; height: calc(var(--app-panel-height) + var(--app-sequence-length)); }
+  .app-stage {
+    position: sticky;
+    top: var(--app-pin-top);
+    height: var(--app-panel-height);
+    padding: 8px var(--edge) 18px;
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  /* Desktop title remains the accessible section label. Its mobile visual copy scrolls away. */
+  .app-stage #app-title {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; white-space: nowrap; clip-path: inset(50%);
+  }
+  .app-preview { display: contents; }
+  .app-phone {
+    --app-phone-height: min(461px, calc(var(--phone-width) * 991 / 456),
+      max(190px, calc(var(--app-panel-height) - var(--app-copy-height) - var(--app-stack-gap) - 26px)));
+    grid-row: 1;
+    height: var(--app-phone-height);
+    width: calc(var(--app-phone-height) * 456 / 991);
+  }
+  .app-stage .mobile-app-tabs {
+    position: relative; grid-row: 1; grid-column: 1;
+    left: auto; top: auto; justify-self: start; align-self: start; width: 36px; gap: 2px;
+  }
+  .app-stage .mobile-app-tabs button { width: 36px; height: clamp(40px, 7.15svh, 57px); }
+  .app-stage .mobile-app-tabs button img { width: 24px; height: min(52px, calc(7.15svh - 5px)); }
+  .app-bubbles { grid-row: 2; height: var(--app-copy-height); margin-top: var(--app-stack-gap); }
+  .app-mobile-outro { display: block; padding: 18px var(--edge) 57px; }
+  .app-mobile-outro .app-downloads { margin-top: 0; }
+
+  .device-stage { --device-model-top: clamp(175px, 26.75svh, 222px); }
+  .device-visual { width: 131%; bottom: clamp(227px, 36svh, 305px); }
+
+  .order-section { --order-art-width: max(439px, 122vw); --order-art-height: calc(var(--order-art-width) * 248 / 439); }
+  .order-section__background { width: var(--order-art-width); }
+  .order-section .order-sensor {
+    display: block;
+    left: calc(50% - var(--order-art-width) * .075);
+    top: calc(104px + var(--order-art-height) * .49);
+    width: clamp(194px, 62vw, 260px);
+    translate: -50% -50%;
+  }
+  .order-sensor__hit { touch-action: manipulation; }
+}
+@media (max-width: 640px) and (max-height: 650px) {
+  .device-stage { --device-model-top: 166px; }
+  .device-visual { bottom: 181px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-stage .app-bubble.is-active, .app-stage .app-screen.is-active { animation: none; }
+  .app-stage .mobile-app-tabs button::before, .app-stage .mobile-app-tabs button img { transition: none; }
+}
